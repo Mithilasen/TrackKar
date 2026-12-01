@@ -1,0 +1,13 @@
+[Unit]
+Description=GNSS API
+After=network.target postgresql.service
+
+[Service]
+User=YOURUSER
+WorkingDirectory=/home/<YOURUSER>/<FOLDERNAME>/server
+EnvironmentFile=/etc/gnss-api.env
+ExecStart=/home/YOURUSER/<FOLDERNAME>/server/venv/bin/gunicorn -w 2 -b 127.0.0.1:5000 gps_api:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
